@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuesioner Wali Murid - SD Muhammadiyah 2 Pekajangan</title>
+<style>
+  :root { --primary: #1F4E79; --bg: #f5f7fa; --card: #ffffff; --text: #1d1d1f; --muted: #5b6470; --border: #d5dde6; --ok: #2e7d32; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --primary: #8ab4e0; --bg: #14171c; --card: #1e232b; --text: #e8ecf1; --muted: #a3adba; --border: #39414d; --ok: #81c784; }
+  }
+  :root[data-theme="dark"] { --primary: #8ab4e0; --bg: #14171c; --card: #1e232b; --text: #e8ecf1; --muted: #a3adba; --border: #39414d; --ok: #81c784; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; }
+  header { text-align: center; margin-bottom: 20px; }
+  header h1 { color: var(--primary); font-size: 24px; margin: 0 0 4px; }
+  header p { margin: 2px 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  h2 { color: var(--primary); font-size: 19px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--primary); }
+  .intro { color: var(--muted); margin-top: 0; }
+  label.field { display: block; font-weight: bold; margin: 14px 0 6px; }
+  input[type=text], select, textarea {
+    width: 100%; font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  .q { padding: 14px 0; border-top: 1px solid var(--border); }
+  .q:first-of-type { border-top: none; padding-top: 4px; }
+  .q p { margin: 0 0 10px; font-weight: bold; }
+  .choices { display: flex; gap: 10px; flex-wrap: wrap; }
+  .choice { flex: 1 1 110px; position: relative; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice span {
+    display: block; text-align: center; padding: 12px 8px; border: 2px solid var(--border);
+    border-radius: 10px; cursor: pointer; background: var(--bg); font-weight: bold;
+  }
+  .choice input:checked + span { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .choice input:focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .sub { font-size: 15px; color: var(--muted); margin: 10px 0 4px; }
+  button {
+    width: 100%; font: inherit; font-weight: bold; font-size: 18px; color: #fff; background: var(--primary);
+    border: none; border-radius: 10px; padding: 14px; cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: default; }
+  #status { text-align: center; margin-top: 14px; font-weight: bold; min-height: 24px; }
+  .ok { color: var(--ok); }
+  .err { color: #c62828; }
+  .done { text-align: center; padding: 30px 10px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>KUESIONER WALI MURID</h1>
+    <p><strong>SD Muhammadiyah 2 Pekajangan</strong></p>
+    <p>Tahun Pelajaran 2026/2027</p>
+  </header>
+
+  <div class="card">
+    <p class="intro">Assalamu'alaikum Bapak/Ibu Wali Murid. Pendapat Bapak/Ibu sangat membantu kami memperbaiki layanan dan program sekolah. <strong>Tidak ada jawaban yang salah.</strong> Kerahasiaan Bapak/Ibu kami jaga. Mengisi kuesioner ini sekitar 5 menit.</p>
+  </div>
+
+  <form id="form" class="card" autocomplete="off">
+    <h2>Data Singkat</h2>
+    <label class="field" for="nama_wali">Nama wali murid <span style="font-weight:normal">(boleh dikosongkan)</span></label>
+    <input type="text" id="nama_wali" name="nama_wali">
+    <label class="field" for="nama_anak">Nama anak <span style="font-weight:normal">(boleh dikosongkan)</span></label>
+    <input type="text" id="nama_anak" name="nama_anak">
+    <label class="field" for="kelas">Kelas anak</label>
+    <select id="kelas" name="kelas" required>
+      <option value="">-- Pilih kelas --</option>
+      <option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option>
+      <option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option>
+    </select>
+
+    <h2 style="margin-top:24px">1. Program Makan Bergizi (MBG)</h2>
+    <div id="sec1"></div>
+
+    <h2 style="margin-top:24px">2. Ibadah, Belajar, dan Al-Qur'an (BTQ)</h2>
+    <div id="sec2"></div>
+
+    <h2 style="margin-top:24px">3. Sekolah dan Kegiatan Anak</h2>
+    <div id="sec3"></div>
+
+    <button type="submit" id="btn" style="margin-top:18px">Kirim Kuesioner</button>
+    <div id="status"></div>
+  </form>
+
+  <div id="thanks" class="card done hidden">
+    <h2 style="border:none">Terima kasih, Bapak/Ibu</h2>
+    <p>Jawaban Bapak/Ibu sudah kami terima.<br>Jazakumullahu khairan. 🙏</p>
+  </div>
+</div>
+
+<script>
+  // GANTI dengan URL Web App dari Google Apps Script (lihat README.md)
+  const APPS_SCRIPT_URL = "GANTI_DENGAN_URL_APPS_SCRIPT";
+
+  // Daftar pertanyaan. type: "yn" = Ya/Tidak + keterangan opsional, "text" = uraian wajib diisi bebas
+  const SECTIONS = {
+    sec1: [
+      { name: "mbg_meringankan", type: "yn", q: "Apakah program MBG membantu meringankan beban pengeluaran makan siang keluarga?", ket: "Keterangan (boleh diisi)" },
+      { name: "mbg_lanjut", type: "yn", q: "Apakah Bapak/Ibu setuju program MBG tetap dilanjutkan?", ket: "Alasan (boleh diisi)" },
+      { name: "kritik_mbg", type: "text", q: "Kritik dan saran untuk program MBG", ket: "Tulis kritik dan saran Bapak/Ibu" },
+    ],
+    sec2: [
+      { name: "shalat_rumah", type: "yn", q: "Apakah ananda shalat 5 waktu di rumah?" },
+      { name: "belajar_rumah", type: "yn", q: "Apakah ananda belajar di rumah setiap hari?" },
+      { name: "mengaji_rumah", type: "yn", q: "Apakah ananda mengaji Al-Qur'an setiap hari?" },
+      { name: "btq_membantu", type: "yn", q: "Apakah program BTQ di sekolah sudah membantu ananda belajar Al-Qur'an?", ket: "Keterangan (boleh diisi)" },
+      { name: "kritik_btq", type: "text", q: "Kritik dan saran untuk program BTQ di sekolah", ket: "Tulis kritik dan saran Bapak/Ibu" },
+    ],
+    sec3: [
+      { name: "antusias", type: "yn", q: "Apakah ananda antusias mengikuti pembelajaran di sekolah?" },
+      { name: "cerita_bully", type: "yn", q: "Apakah ananda pernah bercerita tentang perundungan (bully) di sekolah?", ket: "Ceritakan secara singkat jika ya (boleh diisi)" },
+      { name: "tanggapan_guru", type: "yn", q: "Apakah tanggapan guru dan kepala sekolah sudah baik?", ket: "Keterangan (boleh diisi)" },
+      { name: "kritik_aman", type: "text", q: "Kritik dan saran untuk sekolah aman (bebas dari perundungan dan kekerasan)", ket: "Tulis kritik dan saran Bapak/Ibu" },
+      { name: "kritik_kantin", type: "text", q: "Kritik dan saran untuk program kantin / jajan di sekolah", ket: "Tulis kritik dan saran Bapak/Ibu" },
+      { name: "kritik_shalat", type: "text", q: "Kritik dan saran untuk program pembiasaan shalat di sekolah", ket: "Tulis kritik dan saran Bapak/Ibu" },
+      { name: "kritik_outing", type: "text", q: "Kritik dan saran untuk kegiatan moving class / outing class (belajar di luar kelas)", ket: "Tulis kritik dan saran Bapak/Ibu" },
+    ],
+  };
+
+  let counter = 0;
+  function render() {
+    for (const [secId, items] of Object.entries(SECTIONS)) {
+      const host = document.getElementById(secId);
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "q";
+        const p = document.createElement("p");
+        p.textContent = item.q;
+        div.appendChild(p);
+        if (item.type === "yn") {
+          const wrap = document.createElement("div");
+          wrap.className = "choices";
+          ["Ya", "Tidak"].forEach(v => {
+            const id = `${item.name}_${v}`;
+            wrap.insertAdjacentHTML("beforeend",
+              `<label class="choice"><input type="radio" name="${item.name}" value="${v}" required><span>${v}</span></label>`);
+          });
+          div.appendChild(wrap);
+          const ket = document.createElement("textarea");
+          ket.name = item.name + "_ket";
+          ket.placeholder = item.ket || "Keterangan (boleh diisi)";
+          ket.style.marginTop = "10px";
+          ket.style.minHeight = "60px";
+          div.appendChild(ket);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.name = item.name;
+          ta.placeholder = item.ket;
+          div.appendChild(ta);
+        }
+        host.appendChild(div);
+      });
+    }
+  }
+  render();
+
+  const form = document.getElementById("form");
+  const btn = document.getElementById("btn");
+  const status = document.getElementById("status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (APPS_SCRIPT_URL.startsWith("GANTI")) {
+      status.className = "err";
+      status.textContent = "Alamat penyimpanan belum diatur (lihat README).";
+      return;
+    }
+    const data = new FormData(form);
+    const body = new URLSearchParams();
+    for (const [k, v] of data.entries()) body.append(k, v);
+    body.append("waktu", new Date().toLocaleString("id-ID"));
+
+    btn.disabled = true;
+    btn.textContent = "Mengirim...";
+    status.className = "";
+    status.textContent = "";
+    try {
+      // mode no-cors: Apps Script tidak mengirim header CORS, jadi respons tidak dibaca.
+      await fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", body });
+      form.classList.add("hidden");
+      document.getElementById("thanks").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      status.className = "err";
+      status.textContent = "Maaf, jawaban belum terkirim. Periksa koneksi internet lalu coba lagi.";
+      btn.disabled = false;
+      btn.textContent = "Kirim Kuesioner";
+    }
+  });
+</script>
+</body>
+</html>
