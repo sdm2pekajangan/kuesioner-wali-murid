@@ -51,3 +51,35 @@ function getSheet_() {
   }
   return sheet;
 }
+
+// ===== PEMBACAAN DATA UNTUK DASHBOARD =====
+// Mengembalikan data dalam bentuk JSON tanpa nama anak dan nama wali.
+// Ganti GANTI_KUNCI_RAHASIA dengan kata sandi pilihan Bapak/Ibu,
+// dan gunakan kata sandi yang sama di dashboard (konstanta DATA_KEY).
+const READ_KEY = "GANTI_KUNCI_RAHASIA";
+const HIDDEN_COLUMNS = ["Nama wali", "Nama anak"];
+
+function doGet(e) {
+  const out = ContentService.createTextOutput();
+  out.setMimeType(ContentService.MimeType.JSON);
+  if (!e || !e.parameter || e.parameter.key !== READ_KEY) {
+    out.setContent(JSON.stringify({ error: "forbidden" }));
+    return out;
+  }
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (!sheet || sheet.getLastRow() < 2) {
+    out.setContent("[]");
+    return out;
+  }
+  const values = sheet.getDataRange().getValues();
+  const header = values[0].map(String);
+  const rows = values.slice(1).map(r => {
+    const o = {};
+    header.forEach((h, i) => {
+      if (!HIDDEN_COLUMNS.includes(h)) o[h] = String(r[i] === undefined ? "" : r[i]);
+    });
+    return o;
+  });
+  out.setContent(JSON.stringify(rows));
+  return out;
+}
