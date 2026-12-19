@@ -15,6 +15,7 @@ const HEADERS = [
   "antusias", "cerita_bully", "cerita_bully_ket",
   "tanggapan_guru", "tanggapan_guru_ket",
   "kritik_aman", "kritik_kantin", "kritik_shalat", "kritik_outing",
+  "pesan_guru",
 ];
 
 function doPost(e) {
